@@ -1301,15 +1301,19 @@
         }
 
         function openKoiDetail(name, size, grade, desc) {
-            modalContent.innerHTML = `
-                <span class="text-xs text-koi-orange font-bold uppercase tracking-widest block mb-2">${grade}</span>
-                <h3 class="font-serif text-3xl font-bold text-white mb-2">${name}</h3>
-                <span class="inline-block bg-koi-orange/20 text-koi-orange text-xs font-bold px-3 py-1 rounded-full mb-4">Ukuran: ${size}</span>
-                <p class="text-slate-300 text-sm leading-relaxed mb-6">${desc}</p>
-            `;
+            const message =
+                `Halo Admin Agung Koi Lumajang, saya tertarik dengan ikan koi berikut:\n\n` +
+                `Jenis: ${name}\n` +
+                `Ukuran: ${size}\n` +
+                `Kualitas: ${grade}\n` +
+                `Keterangan: ${desc}\n\n` +
+                `Apakah ikan koi tersebut masih tersedia? Mohon informasi lebih lanjut. Terima kasih.`;
 
-            modalWaBtn.href = `https://wa.me/6285799702870?text=Halo%20Admin%20Agung%20Koi,%20saya%20tertarik%20dengan%20koi%20${encodeURIComponent(name)}%20ukuran%20${encodeURIComponent(size)}`;
-            modal.classList.add('hidden');
+            const whatsappUrl =
+                `https://wa.me/6285799702870?text=${encodeURIComponent(message)}`;
+
+            // Buka percakapan WhatsApp pemilik dengan pesan yang sudah terisi.
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
         }
 
         function closeModal() {
